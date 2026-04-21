@@ -1,0 +1,63 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum Role {
+  ADMIN
+  STUDENT
+  TEACHER
+}
+
+enum Gender {
+  MALE
+  FEMALE
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  role      Role
+  createdAt DateTime @default(now())
+
+  student Student?
+  teacher Teacher?
+}
+
+model Teacher {
+  id        String   @id @default(uuid())
+  fullName  String
+  email     String? // теперь есть email
+  subject   String
+  phone     String?
+  class     String
+  gender    Gender?
+  createdAt DateTime @default(now())
+
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id])
+}
+
+model Student {
+  id         String   @id @default(uuid())
+  fullName   String
+  email      String?
+  studentId  String   @unique
+  department String
+  phone      String?
+  gender     Gender?
+  createdAt  DateTime @default(now())
+
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id])
+}
