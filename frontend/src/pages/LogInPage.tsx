@@ -36,9 +36,9 @@ const LoginPage = () => {
 	};
 
 	return (
-		<div className='bg-white/95 backdrop-blur-sm p-8 w-full max-w-sm rounded-2xl shadow-2xl flex flex-col'>
-			<img src='AdminLog.svg' alt='' className='mx-auto w-20 h-20' />
-			<h1 className='text-2xl text-gray-800 font-bold text-center mt-4'>
+		<div className='bg-white/95 backdrop-blur-sm p-6 sm:p-8 w-full max-w-sm mx-4 rounded-2xl shadow-2xl flex flex-col'>
+			<img src='AdminLog.svg' alt='' className='mx-auto w-16 h-16 sm:w-20 sm:h-20' />
+			<h1 className='text-xl sm:text-2xl text-gray-800 font-bold text-center mt-4'>
 				Welcome back
 			</h1>
 			<p className='text-gray-500 text-sm text-center mt-1'>

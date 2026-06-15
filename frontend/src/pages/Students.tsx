@@ -32,10 +32,10 @@ const Students = () => {
 
 	return (
 		<div>
-			<div className='flex items-center justify-between'>
-				<h1 className='text-2xl font-bold text-gray-800'>Students</h1>
+			<div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4'>
+				<h1 className='text-xl sm:text-2xl font-bold text-gray-800'>Students</h1>
 				<Link
-					className='bg-[#509cdb] hover:bg-[#3d8bcf] text-white text-sm font-medium px-5 py-2.5 rounded-lg transition-colors shadow-sm'
+					className='bg-[#509cdb] hover:bg-[#3d8bcf] text-white text-sm font-medium px-5 py-2.5 rounded-lg transition-colors shadow-sm text-center'
 					to='/add-student'
 				>
 					+ Add Student
