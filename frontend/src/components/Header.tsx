@@ -9,14 +9,14 @@ const Header = () => {
   }
 
   return (
-    <div className="p-4 flex items-center justify-between">
+    <header className="h-16 px-8 flex items-center justify-end border-b border-gray-200 bg-white">
       <button
         onClick={handleLogout}
-        className="bg-[#509cdb] text-white px-9 py-2 rounded transition-colors fixed right-4 top-4 "
+        className="bg-[#509cdb] hover:bg-[#3d8bcf] text-white text-sm px-5 py-2 rounded-lg transition-colors"
       >
         Log out
       </button>
-    </div>
+    </header>
   )
 }
 

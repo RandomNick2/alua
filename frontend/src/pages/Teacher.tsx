@@ -22,7 +22,6 @@ const Teacher = () => {
 		fetchTeachers();
 	}, []);
 
-	// Скролл к выбранному преподавателю
 	useEffect(() => {
 		if (selectedId && teacherRefs.current[selectedId]) {
 			teacherRefs.current[selectedId]?.scrollIntoView({
@@ -39,6 +38,16 @@ const Teacher = () => {
 
 	return (
 		<div>
+			<div className='flex items-center justify-between'>
+				<h1 className='text-2xl font-bold text-gray-800'>Teachers</h1>
+				<Link
+					className='bg-[#509cdb] hover:bg-[#3d8bcf] text-white text-sm font-medium px-5 py-2.5 rounded-lg transition-colors shadow-sm'
+					to='/add-teacher'
+				>
+					+ Add Teacher
+				</Link>
+			</div>
+
 			<SearchInput
 				role='teacher'
 				data={searchData}
@@ -46,13 +55,6 @@ const Teacher = () => {
 			/>
 
 			<TeacherDescription teachers={teachers} teacherRefs={teacherRefs} />
-
-			<Link
-				className='mt-4 px-4 py-2 border fixed bottom-4 right-4 rounded bg-[#f1f1f1] cursor-pointer'
-				to='/add-teacher'
-			>
-				Add Teacher
-			</Link>
 		</div>
 	);
 };
